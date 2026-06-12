@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body{
+	margin: 0;
+}
+
+.bodyRegister{
+	background-color: #252525;
+	height: 100%;
+}
+
+.registrationForm{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 70vh;
+}
+
+.wrapper{
+	width: 420px;
+	color: white;
+	
+	background-color: rgba(105, 105, 105, 0.8);
+	border: 2px solid rgb(255, 255, 255, .2);
+	border-radius: 20px;
+	padding: 30px 40px;
+
+}
+
+.wrapper h1{
+	font-size: 36px;
+	text-align: center;
+}
+
+.wrapper .inputBox{
+	width: 100%;
+	height: 50px;
+	margin: 15px 0;
+	position: relative;
+}
+
+.inputBox input{
+	width: 100%;
+	height: 100%;
+	background:transparent;
+	border: none;
+	outline: none;
+	border: 2px solid rgb(255, 255, 255, .2);
+	border-radius: 40px;
+	font-size: 16px;
+	color: white;
+	padding: 20px;
+}
+
+.inputBox input::placeholder{
+	color: white;
+	opacity: 50%;
+}
+
+.inputBox i{
+	position: absolute;
+	right: 20px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 20px;
+}
+
+
+.wrapper .btn{
+	display: block;
+	margin: 0 auto;
+	width: 95%;
+	height: 43px;
+	border: none;
+	border-radius: 40px;
+	background: rgba(255, 255, 255, .8);
+	cursor: pointer;
+	font-size: 16px;
+}
+
+.wrapper .btn:hover{
+	width: 98%;
+	height: 45px;
+	background: rgba(255, 255, 255, 1);
+}
+
+.wrapper .loginLink{
+	font-size: 14.5px;
+	text-align: center;
+	margin-top: 2px;
+}
+
+.loginLink p a{
+	color: #40E0D0;
+	text-decoration: none;
+	transition: color 0.2s linear;
+}
+
+.loginLink p a:hover{
+	font-size: 15px;
+	text-decoration: underline;
+	font-width: 600;
+}

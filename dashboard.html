@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FarmStats</title>
+
+    <link rel="stylesheet" href="assets/styleDashboard.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script defer src="assets/js/scriptMain.js"></script>
+    <script defer src="assets/js/scriptDashboard.js"></script>
+    <script defer src="assets/js/drops.js"></script>
+    
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="container">
+        <div class="headerInner">
+
+            <div class="navigation">
+                <a class="logo" href="main.html">FarmStats</a>
+
+                <nav class="nav">
+                    <a class="navLink" href="dashboard.html">Dashboard</a>
+                </nav>
+            </div>
+
+            <div class="loginLogoutBtn">
+                <a id="loginBtn" class="loginBtn" href="login.html">SignIn/SignUp</a>
+
+                <button id="btnLogout" class="authBtn btnLogout" onclick="logout()">
+                    Logout <i class='bx bx-power-off'></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- TOP MENU -->
+<div class="navMenu">
+    <div class="container">
+        <div class="containerNav">
+            <button class="addAccountBtn" onclick="openModal()">
+                <i class='bx bx-plus'></i>Add Steam Account
+            </button>
+            <button class="calendarBtn" onclick="openDateModal()">
+            <i class='bx bx-calendar'></i> Filter
+        </button>
+        </div>
+
+        
+    </div>
+</div>
+
+<!-- MAIN LAYOUT (ВАЖНО) -->
+<div class="container">
+
+    <!-- ACCOUNTS + DROPS -->
+    <div id="dashboard" class="dashboardContainer"></div>
+
+    <!-- STATS ВНИЗУ -->
+    <div class="statsPanel">
+
+        <h3>Statistics</h3>
+
+        <div class="statItem">
+            <span>Accounts:</span>
+            <b id="totalAccounts">0</b>
+        </div>
+
+        <div class="statItem">
+            <span>Drops:</span>
+            <b id="totalDrops">0</b>
+        </div>
+
+        <div class="statItem">
+            <span>Total value:</span>
+            <b id="totalValue">₴0</b>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODALS -->
+
+<!-- ================= ADD DROP MODAL ================= -->
+<div id="dropModal" class="modal hidden">
+
+    <div class="modalContent">
+
+        <button class="closeBtn" onclick="closeDropModal()">×</button>
+
+        <h2>Add Drop</h2>
+
+        <!-- CASE -->
+        <h3>Case</h3>
+
+        <input id="caseTitle" placeholder="Case title">
+        <input id="casePrice" type="number" step="0.01" placeholder="Case price">
+
+        <hr>
+
+        <!-- SKIN -->
+        <h3>Skin</h3>
+
+        <input id="dropTitle" placeholder="Skin title">
+
+        <select id="dropRarity">
+            <option value="ConsumerGrade">Consumer Grade</option>
+            <option value="IndustrialGrade">Industrial Grade</option>
+            <option value="MilSpec">Mil-Spec</option>
+            <option value="Restricted">Restricted</option>
+            <option value="Classified">Classified</option>
+        </select>
+
+        <select id="dropFloat">
+            <option value="FactoryNew">Factory New</option>
+            <option value="MinimalWear">Minimal Wear</option>
+            <option value="FieldTested">Field Tested</option>
+            <option value="WellWorn">Well Worn</option>
+            <option value="BattleScarred">Battle Scarred</option>
+        </select>
+
+        <input id="dropPrice" type="number" step="0.01" placeholder="Skin price">
+
+        <input id="dropDate" type="date">
+
+        <div class="modalActions">
+
+            <button class="saveBtn" onclick="addDrop()">
+                Save
+            </button>
+
+            <button class="cencelBtn" onclick="closeDropModal()">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="modal" class="modal hidden">
+    <div class="modalContent">
+        <h2>Add Steam Account</h2>
+
+        <div class="inputWrapper">
+            <input id="steamLogin" placeholder="Steam login">
+            <i class='bx bxl-steam steamIconInput'></i>
+        </div>
+
+        <div class="modalActions">
+            <button class="saveBtn" onclick="addAccount()">Save</button>
+            <button class="cencelBtn" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div id="editModal" class="modal hidden">
+    <div class="modalContent">
+        <h2>Edit Steam Account</h2>
+
+        <input id="editLogin" placeholder="Steam login">
+
+        <div class="modalActions">
+            <button onclick="saveEdit()">Save</button>
+            <button onclick="closeEditModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div id="dateModal" class="modal hidden">
+
+    <div class="modalContent">
+
+        <h2>Filter by date</h2>
+
+        <label>From</label>
+        <input type="date" id="fromDate">
+
+        <label>To</label>
+        <input type="date" id="toDate">
+
+        <div class="modalActions">
+            <button class="saveBtn" onclick="applyDateFilter()">Apply</button>
+            <button class="cencelBtn" onclick="resetDateFilter()">Reset</button>
+            <button class="closeBtn" onclick="closeDateModal()">×</button>
+        </div>
+
+    </div>
+
+</div>
+
+<div id="editDropModal" class="modal hidden">
+
+    <div class="modalContent">
+
+        <button class="closeBtn" onclick="closeEditDropModal()">×</button>
+
+        <h2>Edit Drop</h2>
+
+        <input id="editDropTitle" placeholder="Title">
+
+        <select id="editDropRarity">
+            <option value="ConsumerGrade">Consumer Grade</option>
+            <option value="IndustrialGrade">Industrial Grade</option>
+            <option value="MilSpec">Mil-Spec</option>
+            <option value="Restricted">Restricted</option>
+            <option value="Classified">Classified</option>
+        </select>
+
+        <select id="editDropFloat">
+            <option value="FactoryNew">Factory New</option>
+            <option value="MinimalWear">Minimal Wear</option>
+            <option value="FieldTested">Field Tested</option>
+            <option value="WellWorn">Well Worn</option>
+            <option value="BattleScarred">Battle Scarred</option>
+        </select>
+
+        <input id="editDropPrice" type="number" step="0.01" placeholder="Price">
+
+        <div class="modalActions">
+            <button class="saveBtn" onclick="saveEditDrop()">Save</button>
+            <button class="cencelBtn" onclick="closeEditDropModal()">Cancel</button>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

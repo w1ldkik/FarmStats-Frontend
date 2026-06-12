@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body{
+	margin: 0;
+	background: #0f1924;
+	overflow-x: hidden;
+}
+
+a{
+	text-decoration: none;
+	color: black;
+}
+
+li{
+	list-style-type: none;
+	color: inherit;
+}
+
+ul{
+	text-decoration: none;
+	color: inherit;
+}
+
+*,
+*:before,
+*:after{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+.container{
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.containerNav {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    width: 100%;
+}
+
+.navMenu{
+	background: #182535;
+}
+
+
+.header{
+	padding-top: 15px;
+	padding-bottom: 15px;
+	width: 100%;
+	top: 0;
+	left: 0;
+	right: 0;
+	background-color: #171d25;
+	margin: 0;
+}
+
+.headerInner{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.logo{
+	color: white;
+	font-family: 'Roboto', 'Arial', sans-serif;
+	font-size: 40px;
+	-webkit-text-stroke: 1px #919191; /* Толщина и цвет обводки */
+  	font-weight: 900;
+  	margin-right: 20px;
+}
+
+.nav{
+	font-size: 20px;
+}
+
+.navLink{
+	display: inline-block;
+	vertical-align: top;
+	margin: 0 10px;
+	color: #bdbdae;
+	text-decoration: none;
+	transition: color 0.2s linear;
+}
+
+.navLink:hover{
+	color: #FFFFFF;
+}
+
+
+.loginLogoutBtn .btnLogout {
+	display: block;
+	padding: 8px 35px;
+	border: none;
+	border-radius: 40px;
+	background: rgba(255, 255, 255, .8);
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	position: relative;
+}
+
+.loginLogoutBtn .btnLogout:hover{
+	transform: scale(1.03);
+	background: rgba(255, 255, 255, 1);
+	font-size: 15px;
+}
+
+.loginLogoutBtn i{
+	position: absolute;
+	left: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 20px;
+}
+
+.navigation{
+	display: flex;
+	justify-content: start;
+	align-items: center;
+}
+
+.loginLogoutBtn{
+	width: 18%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	position: relative;
+}
+
+.loginLogoutBtn .loginBtn{
+	display: block;
+	padding: 8px 35px;
+	border: none;
+	border-radius: 40px;
+	background: rgba(255, 255, 255, .8);
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	position: relative;
+}
+
+.loginLogoutBtn .loginBtn:hover{
+	transform: scale(1.03);
+	background: rgba(255, 255, 255, 1);
+	font-size: 15px;
+}

@@ -1,0 +1,58 @@
+
+.loginLogoutBtn .btnLogout {
+	display: block;
+	padding: 8px 35px;
+	border: none;
+	border-radius: 40px;
+	background: rgba(255, 255, 255, .8);
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	position: relative;
+}
+
+.loginLogoutBtn .btnLogout:hover{
+	transform: scale(1.03);
+	background: rgba(255, 255, 255, 1);
+	font-size: 15px;
+}
+
+.loginLogoutBtn i{
+	position: absolute;
+	left: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 20px;
+}
+
+.navigation{
+	display: flex;
+	justify-content: start;
+	align-items: center;
+}
+
+.loginLogoutBtn{
+	width: 18%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	position: relative;
+}
+
+.loginLogoutBtn .loginBtn{
+	display: block;
+	padding: 8px 35px;
+	border: none;
+	border-radius: 40px;
+	background: rgba(255, 255, 255, .8);
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	position: relative;
+}
+
+.loginLogoutBtn .loginBtn:hover{
+	transform: scale(1.03);
+	background: rgba(255, 255, 255, 1);
+	font-size: 15px;
+}
